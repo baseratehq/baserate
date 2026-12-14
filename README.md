@@ -1,5 +1,7 @@
 # Base Rate
 
+[![tests](https://github.com/baseratehq/baserate/actions/workflows/tests.yml/badge.svg)](https://github.com/baseratehq/baserate/actions/workflows/tests.yml)
+
 **What usually happens.**
 
 *Education only. Not financial advice. Nothing here is a recommendation to buy or sell anything.*

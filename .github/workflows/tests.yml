@@ -1,0 +1,43 @@
+# Runs the full test suite on every push and pull request, against a fresh download of the free data.
+# Nothing downloaded is stored, cached or uploaded: each run fetches its own copy and discards it.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the pinned requirements
+        run: pip install -r requirements.txt
+
+      # The reproduction tests skip themselves without data, which would make a green badge mean less.
+      # So the download is required: three tries, then the job fails.
+      - name: Download the free data (Yahoo, FRED)
+        run: |
+          for i in 1 2 3; do
+            python scripts/fetch_data.py && exit 0
+            echo "download failed (try $i of 3)"; sleep 30
+          done
+          exit 1
+
+      - name: Run the tests (none may skip)
+        run: |
+          set -o pipefail
+          python -m pytest tests/ -q -rs | tee pytest.log
+          if grep -q -E "[0-9]+ skipped" pytest.log; then echo "tests were skipped"; exit 1; fi
