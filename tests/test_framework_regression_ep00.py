@@ -27,8 +27,8 @@ def both():
     import ep00
     from baserate.framework.sources import yahoo
     from reference import ep00_reference as R
-    spy = yahoo.daily("SPY").loc[ep00.WARMUP:].rename(columns=str.capitalize)
-    irx = yahoo.daily("^IRX").loc[ep00.WARMUP:].rename(columns=str.capitalize)["Close"]
+    spy = yahoo.daily("SPY").loc[ep00.WARMUP:ep00.END].rename(columns=str.capitalize)
+    irx = yahoo.daily("^IRX").loc[ep00.WARMUP:ep00.END].rename(columns=str.capitalize)["Close"]
     return R, R.prep(spy, irx), ep00, ep00.market()
 
 
@@ -37,6 +37,12 @@ def test_inputs_identical(both):
     for k, arr in [("o", md.o), ("h", md.h), ("l", md.l), ("c", md.c), ("atr", md.atr), ("cash", md.cash)]:
         assert np.array_equal(ref_df[k].to_numpy(float), arr), k
     assert list(ref_df.index) == list(md.index)
+
+
+def test_window_is_pinned(both):
+    """The episode's window ends where the original run did, however much newer data the cache holds."""
+    R, ref_df, ep00, md = both
+    assert str(md.index[0].date()) == ep00.START and str(md.index[-1].date()) == ep00.END
 
 
 @pytest.mark.parametrize("ratio", [1.0, 5.0, 8.0])

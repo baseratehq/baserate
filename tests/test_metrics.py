@@ -74,3 +74,20 @@ def test_impact_rises_with_participation():
     small = execution.slippage_bps(100.0, 500e6, daily_range=2.0, participation=0.01)
     large = execution.slippage_bps(100.0, 500e6, daily_range=2.0, participation=0.25)
     assert large > small
+
+
+def test_fetch_one_missing_ticker(tmp_path, monkeypatch):
+    """yfinance gives ticker-level columns for any list, even a list of one: fetching a single ticker must work."""
+    import sys, types
+    import numpy as np
+    import pandas as pd
+    from baserate import data
+
+    idx = pd.date_range("2020-01-02", periods=3, freq="B")
+    cols = pd.MultiIndex.from_product([["SPY"], ["Open", "High", "Low", "Close", "Volume"]])
+    raw = pd.DataFrame(np.arange(15.0).reshape(3, 5) + 1, index=idx, columns=cols)
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(download=lambda *a, **k: raw))
+    monkeypatch.setattr(data, "CACHE_DIR", tmp_path)
+    out = data.fetch(["SPY"], start="2020-01-01")
+    assert list(out["SPY"].columns) == data.OHLC and len(out["SPY"]) == 3
+    assert (tmp_path / "spy.csv").exists()

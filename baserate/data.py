@@ -57,7 +57,8 @@ def fetch(tickers: Iterable[str], start: str = DEFAULT_START, end: str | None = 
         raw = yf.download(missing, start=DEFAULT_START, end=None, auto_adjust=True,
                           progress=False, group_by="ticker", threads=False)
         for t in missing:
-            df = (raw[t] if len(missing) > 1 else raw).dropna(how="all")
+            # yfinance returns ticker-level columns whenever it is given a list, even a list of one
+            df = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(how="all")
             df = df.rename(columns=str.lower)[OHLC].dropna()
             df.index.name = "date"
             df.to_csv(_cache_path(t))

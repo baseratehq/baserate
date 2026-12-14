@@ -2,6 +2,8 @@
 
 **What usually happens.**
 
+*Education only. Not financial advice. Nothing here is a recommendation to buy or sell anything.*
+
 Every claim made about trading comes with a number attached — a win rate, a return, a screenshot of a
 big trade. Almost none of them come with the one number that makes those meaningful: **how often does
 that happen anyway?**

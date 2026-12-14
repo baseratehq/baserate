@@ -120,6 +120,10 @@ Run it: `python -m baserate.framework run ep00 verdict --charts` (about 10 secon
 
 ## Reproducing
 
+**In your browser, nothing to install:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep00_random_traders/ep00_random_traders.ipynb) runs [`ep00_random_traders.ipynb`](ep00_random_traders.ipynb) on Colab's free tier: the same code, a settings cell to change the seed, stop or costs, and a table that checks your run against the numbers below.
+
+**On your machine:**
+
 ```bash
 python scripts/fetch_data.py                                      # once
 python -m baserate.framework run ep00 reproduce --charts          # every number and the six figures in the video (~1 min)
@@ -127,7 +131,7 @@ python -m baserate.framework run ep00 verdict --charts            # the three st
 python -m pytest tests/test_framework_regression_ep00.py -q       # framework vs the original code, bit for bit
 ```
 
-Output lands in `out/ep00/`. `ep00_charts.py` draws the video's six figures from the reproduction, so what you
+The test window is fixed at 2006-01-03 to 2026-12-11, the episode's last trading day, so newer data in your download can't move the numbers. Output lands in `out/ep00/`. `ep00_charts.py` draws the video's six figures from the reproduction, so what you
 see on screen is what the code makes.
 
 **Change the dice, or the stop.** The video's numbers come from one seed and a 5:1 stop:target ratio. Try others:

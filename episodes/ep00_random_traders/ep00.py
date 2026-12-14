@@ -35,6 +35,7 @@ from baserate.framework.twins import TwinEntries  # noqa: E402
 
 SEED = 20261213
 START = "2006-01-03"
+END = "2026-12-11"             # the episode's last trading day, pinned so later Yahoo bars can't move its numbers
 WARMUP = "2005-10-01"          # the original script downloaded from here, so its ATR was seeded here
 N_TRADERS = 10_000
 P_ENTRY = 0.20
@@ -47,7 +48,7 @@ K_TARGET = 0.5
 
 
 def market(refresh: bool = False):
-    return data.build(yahoo.daily("SPY", refresh), "SPY", START, atr_len=ATR_LEN, cash=yahoo.irx_daily(refresh),
+    return data.build(yahoo.daily("SPY", refresh), "SPY", START, END, atr_len=ATR_LEN, cash=yahoo.irx_daily(refresh),
                       warmup_start=WARMUP, meta=dict(source="Yahoo (yfinance, auto_adjust=True)", cash="Yahoo ^IRX"))
 
 
@@ -174,7 +175,7 @@ def verdict(md, n_twins: int = N_TRADERS, seed: int = SEED, costs: CostSpec | No
             ratio: float = HEADLINE["ratio"]) -> dict:
     strat = RandomEntries(exits=exits(ratio), p=P_ENTRY, seed=seed + 1,
                           name=f"Episode 0 headline rules, dice-roll entries ({ratio:g}:1 stop:target)")
-    cfg = RunConfig("SPY", START, n_twins=n_twins, seed=seed, cash="IRX", costs=costs or CostSpec())
+    cfg = RunConfig("SPY", START, END, n_twins=n_twins, seed=seed, cash="IRX", costs=costs or CostSpec())
     bench = benchmark.buy_and_hold(md)     # window starts 2006, before VOO exists: SPY throughout (D5)
     return results.evaluate(strat, md, bench, cfg)
 
