@@ -44,7 +44,9 @@ pip install -r requirements.txt
 
 python scripts/fetch_data.py                                  # one-time download, then offline
 python -m baserate.framework list                             # the episodes this checkout can run
-python -m baserate.framework run ep00 verdict --charts        # results.json + charts land in out/ep00/
+python -m baserate.framework run ep00 reproduce --charts      # Episode 0's numbers and figures, in out/ep00/
+python -m baserate.framework run ep00 verdict --charts        # its three stamps and verdict charts
+python -m baserate.framework run ep00 reproduce --seed 7      # new dice: do the numbers move, does the verdict?
 ```
 
 Python 3.12. Four pinned dependencies (matplotlib only for charts). **No API keys, no paid data, no

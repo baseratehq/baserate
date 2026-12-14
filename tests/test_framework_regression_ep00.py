@@ -51,3 +51,63 @@ def test_simulation_bit_for_bit(both, ratio):
                        ("month-end equity", A["mon"], B.mon), ("curves", A["curves"], B.curves)]:
         assert np.array_equal(a, b), name
     assert A["pct_in_market"] == B.pct_in_market
+
+
+# ---- the viewer's options: --seed and --ratio, and the episode's six figures ------------------------------------
+
+@pytest.fixture(scope="module")
+def small(both):
+    """reproduce() at 200 traders: the same code path as the episode, fast enough for a test."""
+    R, ref_df, ep00, md = both
+    keep = ep00.N_TRADERS
+    ep00.N_TRADERS = 200
+    try:
+        runs = {"default": ep00.reproduce(md), "again": ep00.reproduce(md), "seed7": ep00.reproduce(md, seed=7),
+                "ratio3": ep00.reproduce(md, ratio=3.0)}
+    finally:
+        ep00.N_TRADERS = keep
+    return ep00, runs
+
+
+def test_defaults_are_deterministic(small):
+    ep00, runs = small
+    assert ep00.compare(runs["default"][0], runs["again"][0]) == []
+
+
+def test_new_seed_changes_the_numbers(small):
+    ep00, runs = small
+    a, b = runs["default"][0], runs["seed7"][0]
+    assert b["meta"]["seed"] == 7 and a["meta"]["seed"] == ep00.SEED
+    diffs = {p for p, _, _ in ep00.compare(a, b)}
+    assert ".sweep[4].win_rate" in diffs and ".demoB.median_total_return" in diffs
+    # same market, so the buy-and-hold benchmark is untouched
+    assert a["benchmark"] == b["benchmark"]
+
+
+def test_ratio_changes_the_headline_only(small):
+    ep00, runs = small
+    a, b = runs["default"][0], runs["ratio3"][0]
+    assert b["meta"]["headline"]["ratio"] == 3.0
+    assert a["sweep"] == b["sweep"]                     # the sweep always covers every ratio
+    # the demos use the 3:1 rules: their pooled win rate is the sweep's 3:1 win rate
+    i3 = [s["ratio"] for s in b["sweep"]].index(3.0)
+    assert b["demoA_pooled"]["win_rate"] == b["sweep"][i3]["win_rate"]
+    assert a["demoA_pooled"]["win_rate"] != b["demoA_pooled"]["win_rate"]
+
+
+def test_bad_ratio_is_refused(capsys):
+    import ep00
+    with pytest.raises(SystemExit):
+        ep00.main(["reproduce", "--ratio", "0"])
+    assert "--ratio must be positive" in capsys.readouterr().err
+
+
+def test_six_figures_draw(small, tmp_path):
+    import ep00_charts
+    ep00, runs = small
+    res, plot = runs["seed7"]
+    paths = ep00_charts.all_figures(res, plot, tmp_path)
+    assert [p.name for p in paths] == ["fig1_winrate_sweep.png", "fig2_demoA_median_vs_voo.png",
+                                       "fig3_spaghetti_10000.png", "fig4_survivors_only.png",
+                                       "fig5_final_distribution.png", "fig6_streaks_and_persistence.png"]
+    assert all(p.stat().st_size > 20_000 for p in paths)

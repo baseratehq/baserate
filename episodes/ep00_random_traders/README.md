@@ -122,10 +122,33 @@ Run it: `python -m baserate.framework run ep00 verdict --charts` (about 10 secon
 
 ```bash
 python scripts/fetch_data.py                                      # once
-python -m baserate.framework run ep00 reproduce                   # all of the sweep and demo numbers (~40 s)
-python -m baserate.framework run ep00 verdict --charts            # the three stamps + four charts (~10 s)
+python -m baserate.framework run ep00 reproduce --charts          # every number and the six figures in the video (~1 min)
+python -m baserate.framework run ep00 verdict --charts            # the three stamps + four verdict charts (~10 s)
 python -m pytest tests/test_framework_regression_ep00.py -q       # framework vs the original code, bit for bit
 ```
+
+Output lands in `out/ep00/`. `ep00_charts.py` draws the video's six figures from the reproduction, so what you
+see on screen is what the code makes.
+
+**Change the dice, or the stop.** The video's numbers come from one seed and a 5:1 stop:target ratio. Try others:
+
+```bash
+python -m baserate.framework run ep00 reproduce --seed 7 --charts             # different dice rolls
+python -m baserate.framework run ep00 reproduce --ratio 3 --charts            # stop 3x the target, not 5x
+python -m baserate.framework run ep00 verdict --seed 7 --ratio 3 --charts     # the stamps for those rules
+```
+
+The numbers will move: that's what a new seed is for. The question is whether the conclusion moves with them.
+Seed 7 at 3:1, for example, gives a typical trader a 77% win rate and +42% over twenty years, against +722% for
+buy and hold, and 0 of 10,000 random traders beat it. The figures' titles and the footer's seed are computed from
+the run, so they stay honest whatever you change.
+
+**Try enough seeds and a dice-roller will "beat chance."** `verdict --seed 7 --ratio 3` is one: that trader's
+entries are pure coin flips, yet its +153% lands at the 96.1st percentile of its 10,000 twins (t = 2.07), so the
+first stamp says PASS. That is the test working as designed, not a flaw: a 95th-percentile bar lets about 1 random
+strategy in 20 through, and the framework's own tests check that it does (`test_framework_stats.py`). The other two
+stamps still fail (it trails buy and hold, +153% against +722%), which is why the verdict card needs all three, and
+why one passing seed proves nothing. Anyone who shows you their best seed is showing you the survivors chart.
 
 `reproduce` rebuilds Episode 0's original results through the framework's engine and matches the original
 simulation exactly on the same data (`tests/reference/ep00_reference.py` holds that original, unchanged).

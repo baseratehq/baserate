@@ -12,8 +12,9 @@ Two jobs:
 Data: SPY (Yahoo, adjusted) from the shared cache; ATR seeded from 2005-10-01 exactly as the original script
 did; flat days earn Yahoo's ^IRX, as the original did. Everything else uses the framework defaults.
 
-    python episodes/ep00_random_traders/ep00.py reproduce --out out/ep00
-    python episodes/ep00_random_traders/ep00.py verdict --out out/ep00 --charts
+    python -m baserate.framework run ep00 reproduce --charts        # the episode's numbers and six figures
+    python -m baserate.framework run ep00 verdict --charts          # the three stamps and four verdict charts
+    python -m baserate.framework run ep00 reproduce --seed 7 --ratio 3   # change the dice, or the stop
 """
 from __future__ import annotations
 
@@ -76,8 +77,11 @@ def trade_stats(tr):
                 payoff=float(aw / -al), breakeven_win_rate=float(-al / (aw - al)), expectancy=float(tr.mean()))
 
 
-def reproduce(md) -> dict:
-    """Episode 0's results.json, computed through the framework engine."""
+def reproduce(md, seed: int = SEED, ratio: float = HEADLINE["ratio"]) -> tuple[dict, dict]:
+    """Episode 0's results.json, computed through the framework engine, plus the arrays its charts need.
+
+    With the defaults it reproduces the original exactly. ``seed`` changes every random draw; ``ratio`` changes the
+    headline stop:target ratio of the demos (the sweep always covers SWEEP_RATIOS)."""
     T = len(md); idx = md.index
     years = (idx[-1] - idx[0]).days / 365.25
     bh = md.c / md.o[0]
@@ -85,22 +89,22 @@ def reproduce(md) -> dict:
     bh_mdd = float((bh / np.maximum.accumulate(np.maximum(bh, 1.0)) - 1).min())
     bh_me = bh[np.r_[np.where(idx.month[1:] != idx.month[:-1])[0], T - 1]]
     bh_mret = np.diff(np.r_[1.0, bh_me]) / np.r_[1.0, bh_me[:-1]]
-    res = dict(meta=dict(run=dt.datetime.now().isoformat(timespec="seconds"), seed=SEED, first_day=str(idx[0].date()),
+    res = dict(meta=dict(run=dt.datetime.now().isoformat(timespec="seconds"), seed=seed, first_day=str(idx[0].date()),
         last_day=str(idx[-1].date()), trading_days=T, years=round(years, 2), n_traders=N_TRADERS, p_entry=P_ENTRY,
-        atr_len=ATR_LEN, max_hold=MAX_HOLD, cost_per_side=COST_SIDE, headline=HEADLINE, data="SPY (Yahoo, adjusted), ^IRX for cash"),
+        atr_len=ATR_LEN, max_hold=MAX_HOLD, cost_per_side=COST_SIDE, headline=dict(k_target=K_TARGET, ratio=ratio), data="SPY (Yahoo, adjusted), ^IRX for cash"),
         benchmark=dict(total_return=bh_total, cagr=bh_cagr, max_drawdown=bh_mdd, pos_months=float((bh_mret > 0).mean())))
 
     sweep = []
-    for ratio in SWEEP_RATIOS:
-        s = simulate(md, N_TRADERS, ratio)
-        st = trade_stats(s.tr_ret); st.update(ratio=ratio, median_trader_total=float(np.median(s.final) - 1),
+    for sweep_ratio in SWEEP_RATIOS:
+        s = simulate(md, N_TRADERS, sweep_ratio, seed=seed)
+        st = trade_stats(s.tr_ret); st.update(ratio=sweep_ratio, median_trader_total=float(np.median(s.final) - 1),
             pct_beat_voo=float((s.final - 1 > bh_total).mean()), pct_in_market=float(s.pct_in_market),
             pct_exit_target=float((s.tr_code == 1).mean()), pct_exit_stop=float((s.tr_code == 0).mean()),
             pct_exit_time=float((s.tr_code == 2).mean()))
-        sweep.append(st); print("ratio", ratio, f"win rate {st['win_rate']:.4f}", flush=True)
+        sweep.append(st); print("ratio", sweep_ratio, f"win rate {st['win_rate']:.4f}", flush=True)
     res["sweep"] = sweep
 
-    S = simulate(md, N_TRADERS, HEADLINE["ratio"], keep_curves=True)
+    S = simulate(md, N_TRADERS, ratio, seed=seed, keep_curves=True)
     fin = S.final; tot = fin - 1; cagr = fin ** (1 / years) - 1
     order = np.argsort(-fin); top = order[: N_TRADERS // 100]; med = order[N_TRADERS // 2]
     pooled = trade_stats(S.tr_ret)
@@ -137,11 +141,13 @@ def reproduce(md) -> dict:
         bh_second_half=float(bh[-1] / bh_me[h1 - 1] - 1))
     sens = {}
     for cs in [0.0, 0.0005]:
-        s = simulate(md, 2000, HEADLINE["ratio"], cost=cs)
+        s = simulate(md, 2000, ratio, seed=seed, cost=cs)
         st = trade_stats(s.tr_ret); sens[f"{cs*1e4:.0f}bps_per_side"] = dict(win_rate=st["win_rate"], expectancy=st["expectancy"],
             median_total=float(np.median(s.final) - 1), pct_beat_voo=float((s.final - 1 > bh_total).mean()))
     res["cost_sensitivity_2000_traders"] = sens
-    return res
+    cd = np.asarray(S.curve_days)
+    plot = dict(curves=S.curves, dates=idx[cd], bh=bh[cd], final=fin, top=top, med=int(med), streak=streak)
+    return res, plot
 
 
 def compare(ours: dict, ref: dict) -> list[tuple[str, object, object]]:
@@ -164,9 +170,10 @@ def compare(ours: dict, ref: dict) -> list[tuple[str, object, object]]:
 
 # ---- the framework's verdict on Episode 0's headline rules ------------------------------------------------------
 
-def verdict(md, n_twins: int = N_TRADERS, seed: int = SEED, costs: CostSpec | None = None) -> dict:
-    strat = RandomEntries(exits=exits(HEADLINE["ratio"]), p=P_ENTRY, seed=seed + 1,
-                          name="Episode 0 headline rules, dice-roll entries (5:1 stop:target)")
+def verdict(md, n_twins: int = N_TRADERS, seed: int = SEED, costs: CostSpec | None = None,
+            ratio: float = HEADLINE["ratio"]) -> dict:
+    strat = RandomEntries(exits=exits(ratio), p=P_ENTRY, seed=seed + 1,
+                          name=f"Episode 0 headline rules, dice-roll entries ({ratio:g}:1 stop:target)")
     cfg = RunConfig("SPY", START, n_twins=n_twins, seed=seed, cash="IRX", costs=costs or CostSpec())
     bench = benchmark.buy_and_hold(md)     # window starts 2006, before VOO exists: SPY throughout (D5)
     return results.evaluate(strat, md, bench, cfg)
@@ -178,21 +185,33 @@ def main(argv=None):
     ap.add_argument("--out", default="out/ep00")
     ap.add_argument("--compare", help="a reference results.json to diff the reproduction against")
     ap.add_argument("--twins", type=int, default=N_TRADERS)
-    ap.add_argument("--charts", action="store_true")
-    ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--seed", type=int, default=SEED, help=f"random seed (default {SEED}, the episode's)")
+    ap.add_argument("--ratio", type=float, default=HEADLINE["ratio"],
+                    help="headline stop:target ratio, e.g. 3 for a stop 3x the target (default 5, the episode's)")
+    ap.add_argument("--charts", action="store_true", help="reproduce: the episode's six figures; verdict: the four verdict charts")
+    ap.add_argument("--refresh", action="store_true", help="re-download the data")
     a = ap.parse_args(argv)
+    if a.ratio <= 0:
+        ap.error("--ratio must be positive")
+    if (a.seed, a.ratio) != (SEED, HEADLINE["ratio"]):
+        print(f"note: seed {a.seed}, ratio {a.ratio:g}:1 differ from the episode's ({SEED}, {HEADLINE['ratio']:g}:1), "
+              "so the numbers will differ from the video. That's the point: check whether the conclusion holds.")
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     md = market(a.refresh)
     if a.job == "reproduce":
-        res = reproduce(md)
+        res, plot = reproduce(md, a.seed, a.ratio)
         (out / "ep00_reproduced.json").write_text(json.dumps(res, indent=1))
+        if a.charts:
+            import ep00_charts
+            for p in ep00_charts.all_figures(res, plot, out):
+                print("chart", p)
         if a.compare:
             diffs = compare(res, json.loads(Path(a.compare).read_text()))
             print(f"differences vs {Path(a.compare).name}: {len(diffs)}")
             for p, x, y in diffs[:20]:
                 print(f"  {p}: reference={x} ours={y}")
     else:
-        res = verdict(md, a.twins)
+        res = verdict(md, a.twins, a.seed, ratio=a.ratio)
         results.write_json(res, out / "ep00_results.json")
         st = res["stamps"]
         print(f"beats chance: {st['beats_chance']['passed']} (percentile {st['beats_chance']['percentile']:.1f})"
