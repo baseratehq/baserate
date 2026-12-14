@@ -1,0 +1,36 @@
+# BaseRateHQ matplotlib style. Use: plt.style.use("baserate.mplstyle")  (brand.py does this on import)
+# Text uses the brand fonts via brand.fp() / FontProperties(fname=...). Fallback keeps unit tests working.
+figure.facecolor: 0B1220
+figure.figsize: 19.2, 10.8
+figure.dpi: 100
+savefig.dpi: 100
+savefig.facecolor: 0B1220
+savefig.edgecolor: none
+axes.facecolor: 0B1220
+axes.edgecolor: 2A3850
+axes.labelcolor: 8E9BB0
+axes.titlecolor: E8EDF5
+axes.linewidth: 1.2
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.prop_cycle: cycler('color', ['FFC233', '4DB6FF', '7C8AA3', '2BD9A0', 'FF5C4D'])
+grid.color: 1F2B42
+grid.linewidth: 1.2
+text.color: E8EDF5
+xtick.color: 8E9BB0
+ytick.color: 8E9BB0
+xtick.major.size: 0
+ytick.major.size: 0
+xtick.labelsize: 15
+ytick.labelsize: 15
+lines.linewidth: 2.4
+lines.solid_capstyle: round
+legend.frameon: False
+legend.labelcolor: E8EDF5
+font.family: Inter Regular, DejaVu Sans
+font.size: 16
+svg.fonttype: path

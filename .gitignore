@@ -1,0 +1,32 @@
+# cached market data — regenerate with `python scripts/fetch_data.py`
+# NOTE: `data/*` not `data/` — excluding the directory itself would make the .gitkeep
+# un-includable, and a fresh clone would have nowhere to write the cache.
+data/*
+!data/.gitkeep
+
+# run outputs — every episode script writes here by default; results are regenerated, not committed
+out/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+project_env/
+.venv/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
+
+# video production scratch — never commit unreleased footage or scripts-in-progress
+production/
+*.mp4
+*.mov
+
+# private cross-validation against licensed data.
+# Never commit: the repo's whole premise is that every published number is reproducible
+# from free, keyless sources. Findings may be summarised in an episode README in prose;
+# the code and figures that depend on a paid feed stay out of the tree.
+validation/

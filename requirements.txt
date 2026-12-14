@@ -1,0 +1,9 @@
+# Base Rate — deliberately minimal. Four libraries, no API keys, no paid data.
+# Pinned exactly so results reproduce to the decimal. Tested on Python 3.12.
+numpy==2.5.5
+pandas==3.0.6
+yfinance==1.7.0
+matplotlib==3.11.2       # charts only
+
+# dev only
+pytest==9.1.1
