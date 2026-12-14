@@ -131,8 +131,7 @@ python -m baserate.framework run ep00 verdict --charts            # the three st
 python -m pytest tests/test_framework_regression_ep00.py -q       # framework vs the original code, bit for bit
 ```
 
-The test window is fixed at 2006-01-03 to 2026-12-11, the episode's last trading day, so newer data in your download can't move the numbers. Output lands in `out/ep00/`. `ep00_charts.py` draws the video's six figures from the reproduction, so what you
-see on screen is what the code makes.
+The test window is fixed at 2006-01-03 to 2026-12-11, the episode's last trading day, so newer data in your download can't move the numbers. Output lands in `out/ep00/`. `ep00_charts.py` draws the six figures shown in the video as static charts. The video's animated versions were drawn from the original simulation's output, which this code reproduces bit for bit, so every number on screen is one the code makes.
 
 **Change the dice, or the stop.** The video's numbers come from one seed and a 5:1 stop:target ratio. Try others:
 
