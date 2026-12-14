@@ -19,7 +19,7 @@ Every rule was fixed before the results were seen, except one (the stop distance
 | | |
 |---|---|
 | Instrument | SPY, daily, Yahoo, split- and dividend-adjusted. SPY stands in for VOO, which only starts in September 2010. |
-| Window | 2006-01-03 to the last Yahoo bar (2026-12-11 for the numbers below) — 5,269 trading days, 20.9 years |
+| Window | 2006-01-03 to 2026-12-11, fixed in `ep00.py` so newer data can't move the numbers — 5,269 trading days, 20.9 years |
 | Traders | 10,000, each long-only with one position at a time. On every flat day a trader buys the **next open** with probability 20%. No signal at all: a dice roll. |
 | Exits | target 0.5 × ATR(14) above entry; stop *ratio* × target below; sell at the close of day 20 if neither hits. ATR uses data through the prior close only. |
 | Fills | gap through the stop fills at the open (worse than the stop); gap through the target fills at the open; if one bar touches both, the **stop** is assumed to hit first; entry-day highs and lows count |
