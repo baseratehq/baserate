@@ -133,6 +133,8 @@ def all_figures(run: dict, kelly: dict, benford: dict, curves: dict, out_dir) ->
         a2.set_xlim(min(vals) * 1.25, 0)
         a2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: f"{x * 100:.0f}%"))
         a2.set_title("Worst drawdown", loc="left", fontsize=14)
+        a1.text(0.99, 0.04, "FOUND AFTER THE TEST. NOT ONE OF THE FROZEN STAMPS.", transform=a1.transAxes, ha="right",
+                va="bottom", color=AMBER, fontsize=11)
         fig.suptitle(f"Stepping aside after shock clusters: worst drawdown {k2['max_drawdown'] * 100:.0f}%, "
                      f"total return {_pct(k2['total_return'])} (buy and hold {_pct(hd['buy_and_hold']['total_return'])})",
                      x=0.06, ha="left", fontsize=16, fontfamily="Inter Bold", fontweight=700)
@@ -142,11 +144,19 @@ def all_figures(run: dict, kelly: dict, benford: dict, curves: dict, out_dir) ->
         # 5. Kelly cold open: the guru's bet at a coin-flip win rate
         co = kelly["cold_open"]
         fig, ax = plt.subplots(figsize=(12, 6.5))
-        n = np.arange(0, 21)
+        n = np.arange(0, 51)                 # long enough for the 70% claim's ~45 trades to 99% gone
         for (claim, v), col in zip(co.items(), (RED, AMBER)):
             ax.plot(n, np.exp(v["growth_per_bet"] * n), color=col, lw=3,
                     label=f"Claimed {claim} win rate: bet {v['kelly_bet'] * 100:.0f}% a trade")
         ax.set_yscale("log")
+        ax.set_ylim(1e-3, 1.5)
+        ax.axhline(0.01, color=GREY, ls=":", lw=1.5)
+        ax.text(22, 0.0115, "99% of the account gone", color=GREY, ha="center", va="bottom", fontsize=12)
+        for (claim, v), col in zip(co.items(), (RED, AMBER)):
+            k = v["bets_to_lose_99pct"]
+            ax.scatter([k], [0.01], color=col, s=60, zorder=5)
+            ax.annotate(f"~{k:.0f} trades", (k, 0.01), xytext=(0, -22), textcoords="offset points", ha="center",
+                        color=col, fontsize=12)
         ax.set_xlabel("Trades, at a 48.2% real win rate (typical path)")
         ax.set_ylabel("Account (start = 1, log scale)")
         ax.set_title("Kelly on a claimed win rate, traded at the real one", loc="left", fontsize=18, fontfamily="Inter Bold", fontweight=700)
