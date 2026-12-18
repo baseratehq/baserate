@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from baserate import data                                            # noqa: E402
 
-TICKERS = ["SPY", "VOO", "QQQ", "^IRX"]     # ^IRX: 13-week T-bill, the cash yield Episode 0 uses
+TICKERS = ["SPY", "VOO", "QQQ", "^IRX",     # ^IRX: 13-week T-bill, the cash yield Episode 0 uses
+           "IWM", "TLT", "GLD", "KO", "PEP", "GDX"]   # Episode 1's other markets and pairs
 START, END = "1993-01-01", None
 
 
