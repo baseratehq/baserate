@@ -1,4 +1,4 @@
-"""Base Rate — testing what gets sold to traders, against what usually happens.
+"""BaseRateHQ — testing what gets sold to traders, against what usually happens.
 
 The question this library exists to ask: *compared to what?* A winning trade, a backtest, a ten-year
 track record — none of them mean anything until you know how often that result occurs by chance. That

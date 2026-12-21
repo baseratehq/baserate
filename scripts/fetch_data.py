@@ -22,7 +22,7 @@ START, END = "1993-01-01", None
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Cache market data for the Base Rate episodes.")
+    ap = argparse.ArgumentParser(description="Cache market data for the BaseRateHQ episodes.")
     ap.add_argument("--refresh", action="store_true", help="re-download even if cached")
     ap.add_argument("--tickers", nargs="*", default=TICKERS)
     args = ap.parse_args()

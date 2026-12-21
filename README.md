@@ -1,4 +1,4 @@
-# Base Rate
+# BaseRateHQ
 
 [![tests](https://github.com/baseratehq/baserate/actions/workflows/tests.yml/badge.svg)](https://github.com/baseratehq/baserate/actions/workflows/tests.yml)
 

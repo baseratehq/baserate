@@ -1,6 +1,6 @@
 """baserate.data — free, keyless market data with an on-disk cache.
 
-Every number in a Base Rate video comes from data anyone can download without an account, a key, or a
+Every number in a BaseRateHQ video comes from data anyone can download without an account, a key, or a
 subscription. That is deliberate: a result you cannot reproduce is a claim, not a finding.
 
 Prices come from Yahoo (via `yfinance`) with `auto_adjust=True`, so the OHLC series are adjusted for

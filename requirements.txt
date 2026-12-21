@@ -1,4 +1,4 @@
-# Base Rate — deliberately minimal. Four libraries, no API keys, no paid data.
+# BaseRateHQ — deliberately minimal. Four libraries, no API keys, no paid data.
 # Pinned exactly so results reproduce to the decimal. Tested on Python 3.12.
 numpy==2.5.5
 pandas==3.0.6

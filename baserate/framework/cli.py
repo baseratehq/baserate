@@ -37,7 +37,7 @@ def _load(script: Path):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m baserate.framework", description="Base Rate backtest framework")
+    ap = argparse.ArgumentParser(prog="python -m baserate.framework", description="BaseRateHQ backtest framework")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="list runnable episodes")
     r = sub.add_parser("run", help="run an episode; remaining arguments go to its script")
