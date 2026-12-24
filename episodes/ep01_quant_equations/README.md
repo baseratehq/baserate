@@ -90,7 +90,7 @@ count is a guide, not an exact probability.)
 | SPY | Hawkes calm filter, k 2 | 44 | 43% | +528% | +577% | 43 | +2,578% |
 | KO/PEP | OU pairs, entry 2, 252 days | 71 | 41% | +38% | +45% | 43 | SPY +2,578% |
 | GDX/GLD | OU pairs, entry 2, 252 days | 50 | 39% | +39% | +7% | 78 | SPY +577% |
-| QQQ | Kalman, q/r 0.01 | 410 | 64% | +632% | +453% | 69 | QQQ +1,269%, SPY +786% |
+| QQQ | Kalman, q/r 0.01 | 417 | 63% | +594% | +432% | 68 | QQQ +1,199%, SPY +746% |
 | IWM | Kalman, q/r 0.01 | 439 | 61% | +46% | +248% | 6 | IWM +647%, SPY +858% |
 | TLT | Kalman, q/r 0.01 | 404 | 53% | +9% | +53% | 15 | TLT +107%, SPY +856% |
 | GLD | Kalman, q/r 0.01 | 346 | 56% | +174% | +194% | 43 | GLD +552%, SPY +722% |
@@ -101,42 +101,45 @@ Every row's full record (both halves, costs doubled, one day late, the twins' di
 
 ### Every setting
 
+*Corrected December 24, 2026: the QQQ figures in this README first came from a price file that stopped on July 28, 2026, not December 11.
+Rerun on the full data, most QQQ numbers moved a little. No pass or fail changed.*
+
 Percentile among 10,000 twins. **Bold** passes "beats chance". † = run beyond the frozen plan.
 
 | setting | SPY | QQQ | IWM | TLT | GLD |
 |---|---|---|---|---|---|
 | Kalman, q/r 0.001 | 29 | 55 | 41 | 43 | 54 |
-| Kalman, q/r 0.003 | 37 | 47 | 41 | 27 | 27 |
-| Kalman, q/r 0.01 | 4 | 69 | 6 | 15 | 43 |
-| Kalman, q/r 0.03 | 1 | 8 | 4 | 3 | 57 |
-| Kalman, q/r 0.1 | 0 | 3 | 0 | 6 | 86 |
-| Hurst, window 64, band 0.03 | 63 | 91 | 51 | 91 | 40 |
-| Hurst, window 64, band 0.05 | 49 | 89 | 46 | **99** | 42 |
-| Hurst, window 64, band 0.1 | 19 | 49 | 59 | 72 | 54 |
-| Hurst, window 128, band 0.03 | 17 | 71 | 51 | 86 | 48 |
-| Hurst, window 128, band 0.05 | 16 | 32 | 6 | **98** | 41 |
+| Kalman, q/r 0.003 | 37 | 48 | 41 | 27 | 27 |
+| Kalman, q/r 0.01 | 4 | 68 | 6 | 15 | 43 |
+| Kalman, q/r 0.03 | 1 | 9 | 4 | 3 | 57 |
+| Kalman, q/r 0.1 | 0 | 2 | 0 | 6 | 86 |
+| Hurst, window 64, band 0.03 | 63 | 89 | 51 | 91 | 40 |
+| Hurst, window 64, band 0.05 | 49 | 91 | 46 | **99** | 42 |
+| Hurst, window 64, band 0.1 | 19 | 54 | 59 | 72 | 54 |
+| Hurst, window 128, band 0.03 | 17 | 74 | 51 | 86 | 48 |
+| Hurst, window 128, band 0.05 | 16 | 34 | 6 | **98** | 41 |
 | Hurst, window 128, band 0.1 | 20 | 0 | 67 | 53 | 22 |
-| Hurst, window 256, band 0.03 | 59 | 36 | 52 | 89 | 20 |
-| Hurst, window 256, band 0.05 | 21 | 17 | 53 | 56 | 16 |
+| Hurst, window 256, band 0.03 | 59 | 37 | 52 | 89 | 20 |
+| Hurst, window 256, band 0.05 | 21 | 18 | 53 | 56 | 16 |
 | Hurst, window 256, band 0.1 | 0 | 54 | 58 | 25 | 56 |
 | Entropy on buy-and-hold, 30 days, 40th | 42 | 72 | 18 | 53 | 87 |
-| Entropy on buy-and-hold, 30 days, 50th | 32 | 50 | 24 | 81 | 90 |
-| Entropy on buy-and-hold, 30 days, 60th | 15 | 26 | 27 | 81 | 76 |
-| Entropy on buy-and-hold, 60 days, 40th | 13 | 73 | 14 | 22 | 21 |
-| Entropy on buy-and-hold, 60 days, 50th | 6 | 66 | 35 | 51 | 29 |
+| Entropy on buy-and-hold, 30 days, 50th | 32 | 48 | 24 | 81 | 90 |
+| Entropy on buy-and-hold, 30 days, 60th | 15 | 25 | 27 | 81 | 76 |
+| Entropy on buy-and-hold, 60 days, 40th | 13 | 76 | 14 | 22 | 21 |
+| Entropy on buy-and-hold, 60 days, 50th | 6 | 68 | 35 | 51 | 29 |
 | Entropy on buy-and-hold, 60 days, 60th | 16 | 93 | 63 | 36 | 24 |
-| Entropy on buy-and-hold, 120 days, 40th | 47 | 47 | 71 | 65 | 48 |
-| Entropy on buy-and-hold, 120 days, 50th | 43 | 12 | 85 | 17 | 21 |
-| Entropy on buy-and-hold, 120 days, 60th | 32 | 22 | 67 | 31 | 19 |
-| Entropy on Kalman, 30 days, 40th | 3 | 55† | 2† | 51† | 69† |
-| Entropy on Kalman, 30 days, 50th | 4 | 49† | 1† | 67† | 70† |
-| Entropy on Kalman, 30 days, 60th | 3 | 69† | 1† | 76† | 64† |
-| Entropy on Kalman, 60 days, 40th | 10 | 54† | 3† | 46† | 22† |
-| Entropy on Kalman, 60 days, 50th | 19 | 46† | 5† | 62† | 39† |
-| Entropy on Kalman, 60 days, 60th | 12 | 70† | 14† | 56† | 34† |
-| Entropy on Kalman, 120 days, 40th | 13 | 46† | 15† | 79† | 33† |
-| Entropy on Kalman, 120 days, 50th | 12 | 30† | 15† | 53† | 17† |
-| Entropy on Kalman, 120 days, 60th | 15 | 41† | 14† | 84† | 21† |
+| Entropy on buy-and-hold, 120 days, 40th | 47 | 52 | 71 | 65 | 48 |
+| Entropy on buy-and-hold, 120 days, 50th | 43 | 13 | 85 | 17 | 21 |
+| Entropy on buy-and-hold, 120 days, 60th | 32 | 24 | 67 | 31 | 19 |
+| Entropy on Kalman, 30 days, 40th | 3 | 54† | 2† | 51† | 69† |
+| Entropy on Kalman, 30 days, 50th | 4 | 45† | 1† | 67† | 70† |
+| Entropy on Kalman, 30 days, 60th | 3 | 67† | 1† | 76† | 64† |
+| Entropy on Kalman, 60 days, 40th | 10 | 56† | 3† | 46† | 22† |
+| Entropy on Kalman, 60 days, 50th | 19 | 48† | 5† | 62† | 39† |
+| Entropy on Kalman, 60 days, 60th | 12 | 68† | 14† | 56† | 34† |
+| Entropy on Kalman, 120 days, 40th | 13 | 50† | 15† | 79† | 33† |
+| Entropy on Kalman, 120 days, 50th | 12 | 34† | 15† | 53† | 17† |
+| Entropy on Kalman, 120 days, 60th | 15 | 44† | 14† | 84† | 21† |
 
 | SPY / pairs setting | trades | in market | total return | twins' median | percentile |
 |---|---|---|---|---|---|
@@ -244,8 +247,8 @@ price goes next: Benford's law is about how numbers are spread across orders of 
 
   *Chart: `out/ep01/fig4_hawkes_drawdowns.png`*
 
-- **QQQ's Kalman rule beat its twins' median** (69th percentile, +632%) and beat SPY in the first half (+106% against +64%). It still
-  trailed holding QQQ itself (+1,269%) and SPY over the whole window (+786%).
+- **QQQ's Kalman rule beat its twins' median** (68th percentile, +594%) and beat SPY in the first half (+121% against +75%). It still
+  trailed holding QQQ itself (+1,199%) and SPY over the whole window (+746%).
 - **The inverted Kalman rule (96th percentile) would pass "beats chance".** It wasn't in the frozen plan, it was
   found by looking at the results, and it is one setting on one market, so it is reported as a diagnostic.
   Testing it properly means freezing it now and running it on data it hasn't seen.
