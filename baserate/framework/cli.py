@@ -32,6 +32,7 @@ def _load(script: Path):
     sys.path.insert(0, str(script.parent))
     spec = importlib.util.spec_from_file_location(script.stem, script)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod                 # so worker processes can find the episode's functions
     spec.loader.exec_module(mod)
     return mod
 

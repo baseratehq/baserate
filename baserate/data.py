@@ -20,6 +20,7 @@ import pandas as pd
 
 CACHE_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_START = "1993-01-01"          # SPY's inception year; ample for any window we use
+HISTORY_START = {"^GSPC": "1927-12-30"}   # series that go back further than that, and need to
 FALLBACK_RF = 0.02                    # annual, used only if FRED is unreachable (documented in output)
 
 OHLC = ["open", "high", "low", "close", "volume"]
@@ -54,9 +55,15 @@ def fetch(tickers: Iterable[str], start: str = DEFAULT_START, end: str | None = 
         # cache were start-dependent, whichever caller ran first would silently cap every later one.
         # yfinance also treats `end` as EXCLUSIVE, so ask for one day past what the caller wants —
         # without that the final session is dropped from every result.
-        raw = yf.download(missing, start=DEFAULT_START, end=None, auto_adjust=True,
-                          progress=False, group_by="ticker", threads=False)
+        # Tickers in HISTORY_START are pulled separately, from their own first day.
+        groups = [[t for t in missing if t not in HISTORY_START]] + [[t] for t in missing if t in HISTORY_START]
+        raws = {}
+        for g in filter(None, groups):
+            raw = yf.download(g, start=HISTORY_START.get(g[0], DEFAULT_START), end=None, auto_adjust=True,
+                              progress=False, group_by="ticker", threads=False)
+            raws.update({t: raw for t in g})
         for t in missing:
+            raw = raws[t]
             # yfinance returns ticker-level columns whenever it is given a list, even a list of one
             df = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(how="all")
             df = df.rename(columns=str.lower)[OHLC].dropna()
