@@ -53,6 +53,7 @@ python -m baserate.framework run ep00 verdict --charts        # its three stamps
 python -m baserate.framework run ep00 reproduce --seed 7      # new dice: do the numbers move, does the verdict?
 python -m baserate.framework run ep01 run                     # Episode 1: every rule, setting and market (~15 min)
 python -m baserate.framework run ep02 run                     # Episode 2: every plan, setting and market (~25 min)
+python -m baserate.framework run ep03 run                     # Episode 3: every cross, setting and market (under a minute)
 ```
 
 Python 3.12. Four pinned dependencies (matplotlib only for charts). **No API keys, no paid data, no
@@ -90,6 +91,7 @@ checks this by scrambling the future and confirming the past signals don't move.
 | 0 | [`episodes/ep00_random_traders/`](episodes/ep00_random_traders/) | how a win rate is manufactured by stop/target placement, and 10,000 random traders against buy-and-hold |
 | 1 | [`episodes/ep01_quant_equations/`](episodes/ep01_quant_equations/) | the "seven quant equations" (Kelly, Kalman, Hawkes, Hurst, Ornstein-Uhlenbeck, Shannon entropy, Benford), each wrapped in its textbook trading rule and tested against chance on five markets and two pairs |
 | 2 | [`episodes/ep02_dca/`](episodes/ep02_dca/) | you have a pile of cash: wait for a dip, spread it over a year, or go all in? 395 start months on SPY, six other markets, and the S&P 500 back to 1928 |
+| 3 | [`episodes/ep03_death_cross/`](episodes/ep03_death_cross/) | does a death cross warn of a crash, and does selling on it work? All 50 crosses in the S&P 500 since 1928, and $10,000 in SPY since 1993 |
 
 Each episode's directory has a README of its full findings, limitations included.
 
