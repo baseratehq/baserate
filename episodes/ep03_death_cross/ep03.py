@@ -270,6 +270,10 @@ def main(argv=None) -> int:
     ap.add_argument("what", nargs="?", choices=["run"], default="run")
     ap.add_argument("--workers", type=int, default=5)
     a = ap.parse_args(argv)
+    # On a first run the prices download here, once, before the workers start: two workers must never write the same file.
+    for t in ("^GSPC", "SPY", "VOO", "QQQ", "IWM", "EFA", "EWJ"):
+        bars(t)
+    fred.series("TB3MS"), fred.series("M1329AUSM193NNBR"), fred.dgs3mo_daily(bars("SPY").index)
     with ProcessPoolExecutor(a.workers) as ex:
         res = dict(ex.map(job, JOBS))
     out = Path(__file__).resolve().parents[2] / "out" / "ep03"
