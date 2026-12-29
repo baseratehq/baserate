@@ -127,6 +127,7 @@ python -m baserate.framework run ep00 reproduce --seed 7      # new dice: do the
 python -m baserate.framework run ep01 run                     # Episode 1: every rule, setting and market (~15 min)
 python -m baserate.framework run ep02 run                     # Episode 2: every plan, setting and market (~25 min)
 python -m baserate.framework run ep03 run                     # Episode 3: every cross, setting and market (under a minute)
+python -m baserate.framework run ep04 run                     # Episode 4: every average, the real fund and 10,000 random timers (under a minute)
 ```
 
 On the cached data the numbers reproduce to the decimal. A fresh download can move the last decimals, because Yahoo

@@ -19,7 +19,8 @@ from baserate.framework.sources import fred                           # noqa: E4
 
 TICKERS = ["SPY", "VOO", "QQQ", "^IRX",     # ^IRX: 13-week T-bill, the cash yield Episode 0 uses
            "IWM", "TLT", "GLD", "KO", "PEP", "GDX",   # Episode 1's other markets and pairs
-           "EFA", "EWJ", "^GSPC"]                     # Episode 2: markets abroad, and the index back to 1928
+           "EFA", "EWJ", "^GSPC",                     # Episode 2: markets abroad, and the index back to 1928
+           "TQQQ", "SSO", "^NDX"]                     # Episode 4: the 3x and 2x funds, and the Nasdaq 100 back to 1985
 FRED_MONTHLY = ["TB3MS", "M1329AUSM193NNBR"]           # Episode 2: T-bill rates before 1981
 START, END = "1993-01-01", None
 

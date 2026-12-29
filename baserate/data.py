@@ -20,7 +20,7 @@ import pandas as pd
 
 CACHE_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_START = "1993-01-01"          # SPY's inception year; ample for any window we use
-HISTORY_START = {"^GSPC": "1927-12-30"}   # series that go back further than that, and need to
+HISTORY_START = {"^GSPC": "1927-12-30", "^NDX": "1985-10-01"}   # series that go back further than that, and need to
 FALLBACK_RF = 0.02                    # annual, used only if FRED is unreachable (documented in output)
 
 OHLC = ["open", "high", "low", "close", "volume"]
