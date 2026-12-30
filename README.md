@@ -1,68 +1,74 @@
-# BaseRateHQ
+<p align="center">
+<a href="https://www.baseratehq.com"><img src=".github/images/banner.svg" alt="BaseRateHQ. Every trading claim, tested against chance." width="100%"></a>
+</p>
 
-[![tests](https://github.com/baseratehq/baserate/actions/workflows/tests.yml/badge.svg)](https://github.com/baseratehq/baserate/actions/workflows/tests.yml)
+<p align="center">
+<a href="https://www.youtube.com/@baseratehq"><img src=".github/images/btn_youtube.svg" alt="Watch on YouTube" height="40"></a>&nbsp;
+<a href="https://www.baseratehq.com"><img src=".github/images/btn_website.svg" alt="baseratehq.com" height="40"></a>&nbsp;
+<a href="https://baseratehq.substack.com"><img src=".github/images/btn_newsletter.svg" alt="Free newsletter" height="40"></a>
+</p>
 
-**What usually happens.**
+Every claim about trading comes with a number: a win rate, a return, a screenshot of a big trade. Almost none
+come with the one number that makes it mean something: **how often does that happen anyway?** That number is the
+base rate.
 
-*Education only. Not financial advice. Nothing here is a recommendation to buy or sell anything.*
+This is the code behind every video. It runs on free data, and it should reproduce on your machine. If it
+doesn't, that's a bug and I want the issue.
 
-Every claim made about trading comes with a number attached — a win rate, a return, a screenshot of a
-big trade. Almost none of them come with the one number that makes those meaningful: **how often does
-that happen anyway?**
+[![tests](https://github.com/baseratehq/baserate/actions/workflows/tests.yml/badge.svg)](https://github.com/baseratehq/baserate/actions/workflows/tests.yml) &nbsp;*Education only. Not financial advice.*
 
-That number is the base rate, and it's the one nobody selling you a strategy puts on screen.
+<p><img src=".github/images/random_traders.png" alt="Histogram of 10,000 random traders by total return, 2006 to 2026. Their median is +108% and the best is +683%. Buying and holding SPY made +722%. None of the 10,000 beat it." width="100%"></p>
 
-This repository holds the code behind every video. If a result appears in an episode, the script that
-produced it is here, it runs on free data anyone can download, and it should reproduce on your machine.
-On the cached data it reproduces to the decimal; a fresh download can move the last decimals, because
-Yahoo revises its dividend-adjusted history. If a result doesn't reproduce, that's a bug and I want the issue.
+These traders bought SPY on a dice roll and won **85.6%** of 7.3 million trades, only because the stop sat five
+times further away than the target. A high win rate says nothing until you compare it with chance.
+(With the stop six or eight times as far away, 4 and 12 of the 10,000 did beat SPY.)
 
----
+## Episodes
 
-## Why this exists
+<table>
+<tr>
+<td width="360" valign="top"><a href="https://youtu.be/RKZCsFOg_ds"><img src=".github/images/ep03.webp" alt="Watch Episode 3: The Death Cross &quot;Always&quot; Comes Before a Crash. We Counted." width="340"></a></td>
+<td valign="top">
+<b>Episode 3. The Death Cross "Always" Comes Before a Crash. We Counted.</b><br><br>
+<b>The claim:</b> "This always happens before a crash. Sell."<br>
+<b>What we found:</b> Since 1928, 7 of 50 crosses were followed by a 20% fall within a year (14%), against 18% for any day at all.<br><br>
+Chance <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; VOO <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; Real-world odds <img src=".github/images/fail.svg" alt="FAIL" height="22"><br><br>
+<a href="https://youtu.be/RKZCsFOg_ds">Watch</a> &nbsp;·&nbsp; <a href="https://baseratehq.substack.com/p/the-death-cross-always-comes-before">Read</a> &nbsp;·&nbsp; <a href="https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep03_death_cross/ep03_death_cross.ipynb">Run it in your browser</a> &nbsp;·&nbsp; <a href="episodes/ep03_death_cross/">Full results</a>
+</td>
+</tr>
+<tr>
+<td width="360" valign="top"><a href="https://youtu.be/znqMsrgx4xk"><img src=".github/images/ep02.webp" alt="Watch Episode 2: We Waited for the Dip 395 Times. Here's What It Cost." width="340"></a></td>
+<td valign="top">
+<b>Episode 2. We Waited for the Dip 395 Times. Here's What It Cost.</b><br><br>
+<b>The claim:</b> "Don't put it all in now. Wait for a dip."<br>
+<b>What we found:</b> Waiting for a 5% dip beat luck, and still ended $83 behind going all in, on average. Bigger dips trailed by more.<br><br>
+Chance <img src=".github/images/pass.svg" alt="PASS" height="22"> &nbsp; VOO <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; Real-world odds <img src=".github/images/pass.svg" alt="PASS" height="22"><br><sub>Stamps are for the 5% dip. The 10% and 20% dips failed all three.</sub><br><br>
+<a href="https://youtu.be/znqMsrgx4xk">Watch</a> &nbsp;·&nbsp; <a href="https://baseratehq.substack.com/p/we-waited-for-the-dip-395-times-heres">Read</a> &nbsp;·&nbsp; <a href="https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep02_dca/ep02_dca.ipynb">Run it in your browser</a> &nbsp;·&nbsp; <a href="episodes/ep02_dca/">Full results</a>
+</td>
+</tr>
+<tr>
+<td width="360" valign="top"><a href="https://youtu.be/Y_2_uJ-lqAI"><img src=".github/images/ep01.webp" alt="Watch Episode 1: 7 Quant Equations. 139 Tests. 0 Beat Doing Nothing." width="340"></a></td>
+<td valign="top">
+<b>Episode 1. 7 Quant Equations. 139 Tests. 0 Beat Doing Nothing.</b><br><br>
+<b>The claim:</b> "Seven public equations are the whole quant stack."<br>
+<b>What we found:</b> None of the 139 settings beat doing nothing. 2 beat chance, where luck alone would give about 7.<br><br>
+Chance 2 of 139 &nbsp; VOO <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; Real-world odds 2 of 139<br><br>
+<a href="https://youtu.be/Y_2_uJ-lqAI">Watch</a> &nbsp;·&nbsp; <a href="https://baseratehq.substack.com/p/7-quant-equations-139-tests-0-beat">Read</a> &nbsp;·&nbsp; <a href="https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep01_quant_equations/ep01_quant_equations.ipynb">Run it in your browser</a> &nbsp;·&nbsp; <a href="episodes/ep01_quant_equations/">Full results</a>
+</td>
+</tr>
+<tr>
+<td width="360" valign="top"><a href="https://youtu.be/2XnWqmZCfv4"><img src=".github/images/ep00.webp" alt="Watch Episode 0: We Built an 86% Win-Rate Strategy With a Dice Roll" width="340"></a></td>
+<td valign="top">
+<b>Episode 0. We Built an 86% Win-Rate Strategy With a Dice Roll</b><br><br>
+<b>The claim:</b> "My system wins 85% of its trades."<br>
+<b>What we found:</b> Dice-roll traders won 85.6% of their trades, just by placing the stop five times further away than the target.<br><br>
+Chance <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; VOO <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; Real-world odds <img src=".github/images/fail.svg" alt="FAIL" height="22"><br><br>
+<a href="https://youtu.be/2XnWqmZCfv4">Watch</a> &nbsp;·&nbsp; <a href="https://baseratehq.substack.com/p/we-built-an-86-win-rate-strategy">Read</a> &nbsp;·&nbsp; <a href="https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep00_random_traders/ep00_random_traders.ipynb">Run it in your browser</a> &nbsp;·&nbsp; <a href="episodes/ep00_random_traders/">Full results</a>
+</td>
+</tr>
+</table>
 
-Two examples of what a missing base rate does, both from [Episode 0](episodes/ep00_random_traders/):
-
-**"My strategy wins 85% of its trades."** Sounds like evidence. But 10,000 traders who bought SPY on a
-dice roll — no signal at all — won **85.6%** of 7.3 million trades, just by setting the stop five times
-further away than the target. The win rate was set by the exits, and none of the 10,000 beat simply
-holding the index.
-
-**"The results are statistically significant."** One of those dice-roll traders has a per-trade t-stat
-of **2.46**, "significant" by the textbook test. It has no edge: it's a coin flip in a market that mostly
-went up. Put it next to 10,000 twins with the same exits and random entries and it lands at the
-**88th percentile**, unremarkable. The question isn't whether trades beat zero; it's whether they beat the
-same rules with random entries.
-
-Neither claim is a lie. Both are useless without the comparison number.
-
----
-
-## Run it yourself
-
-```bash
-git clone https://github.com/baseratehq/baserate.git
-cd baserate
-python3 -m venv project_env && source project_env/bin/activate
-pip install -r requirements.txt
-
-python scripts/fetch_data.py                                  # one-time download, then offline
-python -m baserate.framework list                             # the episodes this checkout can run
-python -m baserate.framework run ep00 reproduce --charts      # Episode 0's numbers and figures, in out/ep00/
-python -m baserate.framework run ep00 verdict --charts        # its three stamps and verdict charts
-python -m baserate.framework run ep00 reproduce --seed 7      # new dice: do the numbers move, does the verdict?
-python -m baserate.framework run ep01 run                     # Episode 1: every rule, setting and market (~15 min)
-python -m baserate.framework run ep02 run                     # Episode 2: every plan, setting and market (~25 min)
-python -m baserate.framework run ep03 run                     # Episode 3: every cross, setting and market (under a minute)
-```
-
-Python 3.12. Four pinned dependencies (matplotlib only for charts). **No API keys, no paid data, no
-accounts.** Prices come from Yahoo
-(split- and dividend-adjusted, so total return); the risk-free rate comes from FRED's public CSV. Both
-are cached to `data/` on first run, which pins your results so a vendor revision can't silently change
-them between runs.
-
----
+Newest first. Each folder has the full findings, limitations included.
 
 ## The three tests
 
@@ -76,26 +82,57 @@ Every strategy on the channel gets the same three tests, run by `baserate/framew
 
 VOO starts in September 2010; for windows that start earlier, SPY stands in for it and the charts say so.
 
+<details>
+<summary><b>How the engine fills orders</b></summary>
+<br>
+
 How the engine fills orders (identical for the strategy and its twins, tested in `tests/`): entries at the
 next open; a gap through the stop or target fills at the open; if one bar touches both, the stop is assumed
 to hit first; time exits at the close; costs on every fill (the larger of 2 bps and the cost model); flat days
 earn the T-bill rate. A signal on day *t* may only use data through the close of *t − 1*, and every run
 checks this by scrambling the future and confirming the past signals don't move.
 
----
+</details>
 
-## Episodes
+## Run it yourself
 
-| episode | directory | what it tests |
-|---|---|---|
-| 0 | [`episodes/ep00_random_traders/`](episodes/ep00_random_traders/) | how a win rate is manufactured by stop/target placement, and 10,000 random traders against buy-and-hold |
-| 1 | [`episodes/ep01_quant_equations/`](episodes/ep01_quant_equations/) | the "seven quant equations" (Kelly, Kalman, Hawkes, Hurst, Ornstein-Uhlenbeck, Shannon entropy, Benford), each wrapped in its textbook trading rule and tested against chance on five markets and two pairs |
-| 2 | [`episodes/ep02_dca/`](episodes/ep02_dca/) | you have a pile of cash: wait for a dip, spread it over a year, or go all in? 395 start months on SPY, six other markets, and the S&P 500 back to 1928 |
-| 3 | [`episodes/ep03_death_cross/`](episodes/ep03_death_cross/) | does a death cross warn of a crash, and does selling on it work? All 50 crosses in the S&P 500 since 1928, and $10,000 in SPY since 1993 |
+Nothing to install: every episode above has a link that runs it in your browser, on Google Colab's free tier.
+On your own machine:
 
-Each episode's directory has a README of its full findings, limitations included.
+```bash
+git clone https://github.com/baseratehq/baserate.git
+cd baserate
+python3 -m venv project_env && source project_env/bin/activate
+pip install -r requirements.txt
 
----
+python scripts/fetch_data.py                                  # one-time download, then offline
+python -m baserate.framework run ep00 reproduce --charts       # Episode 0, results in out/ep00/
+```
+
+Python 3.12. Four pinned dependencies (matplotlib only for charts). **No API keys, no paid data, no
+accounts.** Prices come from Yahoo
+(split- and dividend-adjusted, so total return); the risk-free rate comes from FRED's public CSV. Both
+are cached to `data/` on first run, which pins your results so a vendor revision can't silently change
+them between runs.
+
+<details>
+<summary><b>Every episode's command</b></summary>
+<br>
+
+```bash
+python -m baserate.framework list                             # the episodes this checkout can run
+python -m baserate.framework run ep00 reproduce --charts      # Episode 0's numbers and figures, in out/ep00/
+python -m baserate.framework run ep00 verdict --charts        # its three stamps and verdict charts
+python -m baserate.framework run ep00 reproduce --seed 7      # new dice: do the numbers move, does the verdict?
+python -m baserate.framework run ep01 run                     # Episode 1: every rule, setting and market (~15 min)
+python -m baserate.framework run ep02 run                     # Episode 2: every plan, setting and market (~25 min)
+python -m baserate.framework run ep03 run                     # Episode 3: every cross, setting and market (under a minute)
+```
+
+On the cached data the numbers reproduce to the decimal. A fresh download can move the last decimals, because Yahoo
+revises its dividend-adjusted history.
+
+</details>
 
 ## How things get tested here
 
@@ -123,9 +160,21 @@ the most valuable paragraphs in any write-up.
 **Limitations go on camera.** Every episode says out loud what it couldn't test, before anyone else
 raises it.
 
----
+<details>
+<summary><b>Why a t-stat isn't enough</b></summary>
+<br>
 
-## Layout
+**"The results are statistically significant."** One of those dice-roll traders has a per-trade t-stat
+of **2.46**, "significant" by the textbook test. It has no edge: it's a coin flip in a market that mostly
+went up. Put it next to 10,000 twins with the same exits and random entries and it lands at the
+**88th percentile**, unremarkable. The question isn't whether trades beat zero; it's whether they beat the
+same rules with random entries.
+
+</details>
+
+<details>
+<summary><b>What's in each folder</b></summary>
+<br>
 
 ```
 baserate/
@@ -145,7 +194,7 @@ baserate/
 python -m pytest tests/ -q
 ```
 
----
+</details>
 
 ## Corrections
 
