@@ -27,6 +27,16 @@ times further away than the target. A high win rate says nothing until you compa
 
 <table>
 <tr>
+<td width="360" valign="top"><a href="https://youtu.be/ytEltsQ_x14"><img src=".github/images/ep04.webp" alt="Watch Episode 4: The TQQQ 200-Day Rule vs 10,000 Random Timers" width="340"></a></td>
+<td valign="top">
+<b>Episode 4. The TQQQ 200-Day Rule vs 10,000 Random Timers</b><br><br>
+<b>The claim:</b> "Own TQQQ above the 200-day average. Go to cash below it."<br>
+<b>What we found:</b> Since 1999, 472 of 10,000 random timers did better, so it beats chance, just. On the real fund, since 2010, 7,254 did.<br><br>
+Chance <img src=".github/images/pass.svg" alt="PASS" height="22"> &nbsp; VOO <img src=".github/images/fail.svg" alt="FAIL" height="22"> &nbsp; Real-world odds <img src=".github/images/fail.svg" alt="FAIL" height="22"><br><sub>TQQQ's prices start in 2010. Before that it's our model.</sub><br><br>
+<a href="https://youtu.be/ytEltsQ_x14">Watch</a> &nbsp;·&nbsp; <a href="https://baseratehq.substack.com/p/the-tqqq-200-day-rule-vs-10000-random">Read</a> &nbsp;·&nbsp; <a href="https://colab.research.google.com/github/baseratehq/baserate/blob/main/episodes/ep04_tqqq_200day/ep04_tqqq_200day.ipynb">Run it in your browser</a> &nbsp;·&nbsp; <a href="episodes/ep04_tqqq_200day/">Full results</a>
+</td>
+</tr>
+<tr>
 <td width="360" valign="top"><a href="https://youtu.be/RKZCsFOg_ds"><img src=".github/images/ep03.webp" alt="Watch Episode 3: The Death Cross &quot;Always&quot; Comes Before a Crash. We Counted." width="340"></a></td>
 <td valign="top">
 <b>Episode 3. The Death Cross "Always" Comes Before a Crash. We Counted.</b><br><br>
